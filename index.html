@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#101513" />
+  <title>Long Haul — Cab Driver</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Long Haul home"><span class="brand-mark">LH</span><span>LONG<span class="brand-accent">HAUL</span></span></a>
+      <div class="route-chip"><span class="live-dot"></span><span>ROUTE 07</span><i></i><strong>REDWOOD PASS</strong></div>
+      <div class="top-actions"><span class="weather"><span class="sun-icon">☀</span> CLEAR <b>18°</b></span><button class="icon-button" id="soundToggle" aria-label="Toggle sound">♫</button><button class="icon-button" id="helpToggle" aria-label="Controls guide">?</button></div>
+    </header>
+
+    <section class="game-wrap" aria-label="Truck driving game">
+      <div class="scene-shell">
+        <canvas id="game" width="640" height="360" aria-label="Pixel art view from inside a truck cab"></canvas>
+        <div class="scene-topline"><div class="mission-tag"><span class="tag-icon">▣</span><div><small>ACTIVE DELIVERY</small><strong>Timber load <span>·</span> 18 tons</strong></div></div><div class="scene-status"><span class="status-pill"><i></i> ENGINE <b id="engineStatus">OFF</b></span><span class="time-pill" id="clock">08:42 AM</span></div></div>
+        <div class="toast" id="toast" aria-live="polite"></div>
+        <div class="start-overlay" id="startOverlay"><div class="start-card"><div class="start-emblem">LH</div><p class="eyebrow">A LONG HAUL BEGINS</p><h1>Take the<br><em>driver's seat.</em></h1><p class="start-copy">A mountain pass, a full load, and the whole road ahead. You handle the truck — every gear, every turn.</p><button class="start-button" id="startButton">START ENGINE <span>↗</span></button><div class="start-foot"><span>MANUAL TRANSMISSION</span><span>•</span><span>NO AUTO-PILOT</span></div></div></div>
+        <div class="route-progress"><span class="route-pin">◆</span><div class="progress-track"><div class="progress-fill" id="progressFill"></div><span class="checkpoint cp1"></span><span class="checkpoint cp2"></span></div><span class="route-finish">◉</span><span class="distance-label"><b id="distanceLeft">12.4</b> <small>MI LEFT</small></span></div>
+      </div>
+      <div class="dashboard">
+        <div class="dash-left">
+          <div class="instrument speed-instrument"><div class="dial-head"><span>SPEED</span><span class="unit">MPH</span></div><div class="speed-readout"><strong id="speed">00</strong><small>MPH</small></div><div class="speed-scale"><span>0</span><span>20</span><span>40</span><span>60</span><span>80</span></div><div class="speed-bar"><i id="speedBar"></i></div></div>
+          <div class="instrument rpm-instrument"><div class="dial-head"><span>ENGINE</span><span class="unit">RPM ×1000</span></div><div class="rpm-content"><div class="rpm-value"><strong id="rpm">0.8</strong><small>x1000</small></div><div class="rpm-meter"><div class="rpm-fill" id="rpmBar"></div><div class="red-zone"></div></div></div><div class="mini-labels"><span>IDLE</span><span>SHIFT</span><span>REDLINE</span></div></div>
+          <div class="gear-cluster"><div class="dial-head"><span>GEAR</span><span class="unit">6-SPEED</span></div><div class="gear-readout" id="gearReadout">N</div><div class="gear-label" id="gearLabel">NEUTRAL</div></div>
+        </div>
+        <div class="dash-center"><div class="dash-brand"><span class="tiny-mark">LH</span><span>IRONWOOD <b>FREIGHT</b></span></div><div class="steering-area"><div class="wheel" id="wheel" role="slider" aria-label="Steering wheel" aria-valuemin="-100" aria-valuemax="100" aria-valuenow="0" tabindex="0"><div class="wheel-ring"></div><div class="wheel-spoke spoke-left"></div><div class="wheel-spoke spoke-right"></div><div class="wheel-spoke spoke-bottom"></div><div class="wheel-hub"><span>LH</span></div><div class="wheel-grip grip-left"></div><div class="wheel-grip grip-right"></div></div><div class="steering-caption"><span>◀</span> STEERING <span>▶</span></div></div><div class="dash-warning"><span class="warning-light" id="warningLight">!</span><span id="dashMessage">CHECK YOUR MIRRORS</span></div></div>
+        <div class="dash-right"><div class="mirror-row"><div class="mirror-card"><span>LEFT MIRROR</span><div class="mirror-view left-mirror"></div></div><div class="mirror-card"><span>RIGHT MIRROR</span><div class="mirror-view right-mirror"></div></div></div><div class="controls-row"><div class="pedal-wrap"><div class="pedal-label"><span>◉</span> THROTTLE</div><button class="pedal throttle" id="throttle" aria-label="Throttle pedal"><span></span></button><kbd>W</kbd></div><div class="pedal-wrap"><div class="pedal-label"><span>◉</span> BRAKE</div><button class="pedal brake" id="brake" aria-label="Brake pedal"><span></span></button><kbd>S</kbd></div><div class="shifter-wrap"><div class="pedal-label">GEAR SHIFT</div><div class="shifter" id="shifter" aria-label="Gear selector"><button data-gear="R">R</button><button data-gear="1">1</button><button data-gear="3">3</button><button data-gear="5">5</button><button data-gear="N" class="neutral selected">N</button><button data-gear="2">2</button><button data-gear="4">4</button><button data-gear="6">6</button></div><small>CLICK TO SELECT</small></div></div><div class="bottom-controls"><button id="lightsButton" class="utility-button"><span>◐</span> LIGHTS <b id="lightsState">OFF</b></button><button id="hornButton" class="utility-button"><span>♬</span> HORN <b>HOLD</b></button><div class="fuel-box"><span>FUEL</span><div><i id="fuelBar"></i></div><b id="fuelText">82%</b></div></div></div>
+      </div>
+    </section>
+    <footer class="footer"><div class="footer-left"><span class="keycap">A</span><span class="keycap">D</span><span>STEER</span><span class="footer-divider">/</span><span class="keycap">W</span><span>THROTTLE</span><span class="footer-divider">/</span><span class="keycap">S</span><span>BRAKE</span><span class="footer-divider">/</span><span class="keycap">1—6</span><span>SHIFT</span></div><div class="footer-right"><span class="record-dot"></span> SAVE YOUR LOAD <b>·</b> REACH THE DEPOT</div></footer>
+    <div class="help-modal" id="helpModal" aria-hidden="true"><div class="help-card"><button class="modal-close" id="closeHelp">×</button><p class="eyebrow">THE DRIVER'S MANUAL</p><h2>You're in control.</h2><div class="help-grid"><div><kbd>W</kbd><span>Hold to accelerate</span></div><div><kbd>S</kbd><span>Hold to brake / reverse</span></div><div><kbd>A</kbd><kbd>D</kbd><span>Steer left / right</span></div><div><kbd>1–6</kbd><span>Select transmission gear</span></div><div><kbd>R</kbd><span>Reverse gear</span></div><div><kbd>N</kbd><span>Neutral — engine won't pull</span></div><div><kbd>L</kbd><span>Toggle headlights</span></div><div><kbd>H</kbd><span>Sound the horn</span></div></div><p class="help-note">Shift at low speed. Keep the rig on the road, watch your RPM, and take it easy on the brakes downhill.</p><button class="start-button help-done" id="gotIt">GOT IT <span>↗</span></button></div></div>
+    <div class="end-screen" id="endScreen" aria-hidden="true"><div class="end-card"><div class="end-icon" id="endIcon">★</div><p class="eyebrow" id="endEyebrow">DELIVERY COMPLETE</p><h2 id="endTitle">A job well done.</h2><p id="endCopy">The load is safe and sound.</p><button class="start-button" id="restartButton">DRIVE AGAIN <span>↗</span></button></div></div>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
